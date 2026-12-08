@@ -8,5 +8,6 @@ numpy
 matplotlib
 Pillow
 statsmodels
-s3fs
-boto3
+# Do not add boto3 here: it conflicts with current s3fs, and the installer can
+# then fall back to s3fs 0.4.x, which cannot connect to R2.
+s3fs>=2024.6.0

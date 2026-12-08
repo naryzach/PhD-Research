@@ -3,7 +3,6 @@ import pandas as pd
 from datetime import datetime, timedelta
 import smtplib
 from email.message import EmailMessage
-import toml
 import os
 from db_manager import AdvancedLabInventory
 from utils import (manifest_statuses, digest_uses_manifest,
@@ -278,7 +277,11 @@ def _get_credentials():
             port = email_secrets.get("port", port)
         except Exception:
             try:
-                secrets = toml.load(".streamlit/secrets.toml")
+                # Standard library, imported here because only runs outside
+                # Streamlit reach this fallback (the app uses st.secrets).
+                import tomllib
+                with open(".streamlit/secrets.toml", "rb") as f:
+                    secrets = tomllib.load(f)
                 sender = secrets["email"]["sender"]
                 password = secrets["email"]["password"]
                 manager = secrets["email"]["manager_email"]

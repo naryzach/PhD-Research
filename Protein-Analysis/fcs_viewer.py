@@ -19,6 +19,7 @@ import tempfile
 # Make the sibling aggregate_analysis module importable so the viewer can
 # recompute aggregate/selectivity data live instead of reading the static CSVs.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import fcs_compat  # noqa: F401, E402 - lets fcsparser read our files under NumPy 2
 try:
     import aggregate_analysis
     AGG_MODULE_OK = True
@@ -1071,7 +1072,7 @@ st.sidebar.subheader("📊 Data Selection")
 if fs:
     st.sidebar.radio("Data Source", ["Cloud (R2)", "Local"], horizontal=True, key="data_mode")
 else:
-    st.sidebar.warning("☁️ R2 Credentials not found.")
+    st.sidebar.warning(f"☁️ R2 unavailable: {BUCKET}")  # BUCKET holds the reason when fs is None
 
 if fs and st.session_state["data_mode"] == "Cloud (R2)":
     st.sidebar.success(f"☁️ Using Cloudflare R2 Data")
